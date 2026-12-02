@@ -1,20 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-default-lang="de">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nachgezählt: pay suppliers only for what arrived</title>
-    <meta name="description" content="Nachgezählt compares your order, the delivery note and the supplier invoice, and shows what was billed too much before you pay." />
-    <meta property="og:title" content="Nachgezählt: pay suppliers only for what arrived" />
-    <meta property="og:description" content="Compare the order, the delivery note and the invoice. See what was billed too much, and get the German letter to send." />
+    <title>Nachgezählt: check before you pay</title>
+    <meta name="description" content="Nachgezählt vergleicht Bestellung, Lieferschein und Rechnung für Cafés, Restaurants und Bäckereien." />
+    <meta property="og:title" content="Nachgezählt: check before you pay" />
+    <meta property="og:description" content="Preis- und Mengenabweichungen vor der Zahlung erkennen. Die Demo funktioniert ohne eigene Belege." />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#f6f7fa" />
-    <!-- German pages wait hidden until i18n.js has translated them, so English never flashes first. -->
-    <script>if (/[?&]lang=de(&|$)/.test(location.search)) { document.documentElement.style.visibility = "hidden"; setTimeout(function () { document.documentElement.style.visibility = ""; }, 1500); }</script>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121a3a'/%3E%3Cpath d='M9 9v14M14 9v14M19 9v14M24 9v14M6.5 21.5L26.5 10.5' fill='none' stroke='%23f2df7a' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <!-- Every load asks for fresh files (?v=time), so a browser never shows an old version of the page. -->
-    <script>document.write('<link rel="stylesheet" href="home.css?v=' + Date.now() + '" />');</script>
-    <noscript><link rel="stylesheet" href="home.css" /></noscript>
+    <link rel="stylesheet" href="home.css?v=2.0-demo.1" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to the content</a>
@@ -33,7 +29,7 @@
               <button type="button" data-lang="de" aria-pressed="false"><span class="flags"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></svg></span><span lang="de">Deutsch</span></button>
             </div>
           </div>
-          <a class="btn solid small" href="app.html">Check an invoice</a>
+          <a class="btn solid small" href="#try">Try the demo</a>
           <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu" hidden><span></span></button>
         </nav>
       </div>
@@ -59,13 +55,14 @@
       <section class="hero">
         <div class="wrap">
           <div class="hero-copy">
-            <h1>Pay suppliers only for what arrived.</h1>
-            <p class="lead">Nachgezählt compares your order, the delivery note and the supplier's invoice. It shows, to the cent, what you were billed too much.</p>
+            <p class="eyebrow">Invoice checking for hospitality</p>
+            <h1>Don’t pay more than agreed.</h1>
+            <p class="lead">Nachgezählt compares the order, delivery note and invoice to spot price and quantity discrepancies before you pay.</p>
             <div class="actions">
-              <a class="btn solid" href="app.html">Check an invoice</a>
-              <a class="btn line" href="app.html#sample">Try a sample</a>
+              <a class="btn solid" href="#try">Try the demo</a>
+              <a class="btn line" href="#pilot">Ask about the pilot</a>
             </div>
-            <p class="fine">Made for cafés, restaurants and bakeries. It works with the papers your suppliers already send.</p>
+            <p class="fine">No sign-up. No documents of your own needed.</p>
           </div>
 
           <div class="pile" role="group" aria-label="An order, a delivery note and an invoice for the same dairy delivery">
@@ -89,17 +86,49 @@
                 <li class="sum"><span>Brutto</span><span>233,80 €</span></li>
               </ul>
             </figure>
-            <p class="verdict"><b data-result="total">38,00 €</b> billed too much, before VAT</p>
+            <p class="verdict"><span>Sample invoice · RE-2026-1187</span><b data-result="total">38,00 €</b><span>Billed too much, before VAT</span></p>
           </div>
         </div>
       </section>
 
-      <section class="facts" aria-label="Who this is for">
-        <div class="wrap">
-          <h2>Every delivery ends in an invoice. Few kitchens have time to check it.</h2>
-          <div class="figures">
-            <div><b>239.221</b><span>hospitality businesses in Germany</span><small>Source <a href="https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Unternehmen/Unternehmensdemografie/Tabellen/unternehmen-wirtschaftsabschnitte.html">Destatis, 2024</a></small></div>
-            <div><b>41 %</b><span>of small and medium firms say accounting rules are among the red tape that takes them the most time</span><small>Source <a href="https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-Fokus-Volkswirtschaft/Fokus-2025/Fokus-Nr.-495-April-2025-Buerokratie.pdf">KfW Research, 2025</a></small></div>
+      <section class="sec try" id="try" aria-labelledby="try-title">
+        <div class="wrap try-grid">
+          <div class="try-copy">
+            <p class="eyebrow">Live example · Dairy delivery</p>
+            <h2 id="try-title">Find the overcharge.</h2>
+            <p>Change what the dairy billed for butter. Then open a finding to see how we got the amount.</p>
+            <div class="try-presets" role="group" aria-label="Examples">
+              <button type="button" data-qty="25" data-price="6,40" aria-pressed="true" disabled>This invoice</button>
+              <button type="button" data-qty="20" data-price="6,10" aria-pressed="false" disabled>Correct bill</button>
+              <button type="button" data-qty="25" data-price="6,10" aria-pressed="false" disabled>Too many kilos</button>
+              <button type="button" data-qty="20" data-price="6,40" aria-pressed="false" disabled>Higher price</button>
+            </div>
+            <table class="try-table">
+              <thead><tr><td></td><th scope="col">Ordered</th><th scope="col">Delivered</th><th scope="col">Billed</th></tr></thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Kilos</th><td>20</td><td>20</td>
+                  <td><div class="stepper"><button type="button" data-for="tryQty" data-step="-1" aria-label="1 kg less" disabled>−</button><input id="tryQty" inputmode="numeric" value="25" autocomplete="off" aria-label="Billed kg" disabled /><button type="button" data-for="tryQty" data-step="1" aria-label="1 kg more" disabled>+</button></div></td>
+                </tr>
+                <tr>
+                  <th scope="row">Price per kg</th><td>6,10 €</td><td class="none">–</td>
+                  <td><div class="stepper"><button type="button" data-for="tryPrice" data-step="-0.1" aria-label="10 cents less" disabled>−</button><input id="tryPrice" inputmode="decimal" value="6,40" autocomplete="off" aria-label="Billed price per kg (€)" disabled /><button type="button" data-for="tryPrice" data-step="0.1" aria-label="10 cents more" disabled>+</button></div></td>
+                </tr>
+              </tbody>
+            </table>
+            <a class="more" href="app.html?demo=1#sample">Open the original sample</a>
+          </div>
+          <div class="try-result" id="tryResult">
+            <div class="try-receipt" aria-hidden="true"><span>RE-2026-1187</span><span>01 / 03</span></div>
+            <div class="try-live" role="status" aria-atomic="true">
+            <p class="try-kicker" id="tryKicker">Billed too much, before VAT</p>
+            <p class="try-amount" id="tryAmount">38,00 €</p>
+            </div>
+            <div class="try-bar" id="tryBar" aria-hidden="true"><span class="q" style="flex-grow: 3200"></span><span class="p" style="flex-grow: 600"></span></div>
+            <ul class="try-legend" id="tryFindings">
+              <li class="q"><details><summary><b>32,00 €</b><span>5 kg billed but not delivered</span></summary><p>(25 kg − 20 kg) × 6,40 €/kg = 32,00 €</p></details></li>
+              <li class="p"><details><summary><b>6,00 €</b><span>0,30 € per kg above the agreed price</span></summary><p>20 kg × (6,40 − 6,10) €/kg = 6,00 €</p></details></li>
+            </ul>
           </div>
         </div>
       </section>
@@ -145,44 +174,6 @@
             <li>Invoice text from PDFs</li>
             <li>E-invoices: XRechnung, UBL, ZUGFeRD (XML)</li>
           </ul>
-        </div>
-      </section>
-
-      <section class="sec try" id="try" aria-labelledby="try-title">
-        <div class="wrap try-grid">
-          <div class="try-copy">
-            <h2 id="try-title">Try it on this invoice.</h2>
-            <p>Change what the dairy billed for butter. The check runs again with the same rules as the app.</p>
-            <div class="try-presets" role="group" aria-label="Examples">
-              <button type="button" data-qty="25" data-price="6,40" aria-pressed="true" disabled>This invoice</button>
-              <button type="button" data-qty="20" data-price="6,10" aria-pressed="false" disabled>Correct bill</button>
-              <button type="button" data-qty="25" data-price="6,10" aria-pressed="false" disabled>Too many kilos</button>
-              <button type="button" data-qty="20" data-price="6,40" aria-pressed="false" disabled>Higher price</button>
-            </div>
-            <table class="try-table">
-              <thead><tr><td></td><th scope="col">Ordered</th><th scope="col">Delivered</th><th scope="col">Billed</th></tr></thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Kilos</th><td>20</td><td>20</td>
-                  <td><div class="stepper"><button type="button" data-for="tryQty" data-step="-1" aria-label="1 kg less" disabled>−</button><input id="tryQty" inputmode="numeric" value="25" autocomplete="off" aria-label="Billed kg" disabled /><button type="button" data-for="tryQty" data-step="1" aria-label="1 kg more" disabled>+</button></div></td>
-                </tr>
-                <tr>
-                  <th scope="row">Price per kg</th><td>6,10 €</td><td class="none">–</td>
-                  <td><div class="stepper"><button type="button" data-for="tryPrice" data-step="-0.1" aria-label="10 cents less" disabled>−</button><input id="tryPrice" inputmode="decimal" value="6,40" autocomplete="off" aria-label="Billed price per kg (€)" disabled /><button type="button" data-for="tryPrice" data-step="0.1" aria-label="10 cents more" disabled>+</button></div></td>
-                </tr>
-              </tbody>
-            </table>
-            <a class="more" href="app.html#sample">Open the full check</a>
-          </div>
-          <div class="try-result" id="tryResult" aria-live="polite">
-            <p class="try-kicker" id="tryKicker">Billed too much, before VAT</p>
-            <p class="try-amount" id="tryAmount">38,00 €</p>
-            <div class="try-bar" id="tryBar" aria-hidden="true"><span class="q" style="flex-grow: 3200"></span><span class="p" style="flex-grow: 600"></span></div>
-            <ul class="try-legend" id="tryFindings">
-              <li class="q"><b>32,00 €</b><span>5 kg billed but not delivered</span></li>
-              <li class="p"><b>6,00 €</b><span>0,30 € per kg above the agreed price</span></li>
-            </ul>
-          </div>
         </div>
       </section>
 
@@ -272,13 +263,23 @@
         </div>
       </section>
 
-      <section class="close">
+      <section class="facts" aria-label="Who this is for">
+        <div class="wrap">
+          <h2>Every delivery ends in an invoice. Few kitchens have time to check it.</h2>
+          <div class="figures">
+            <div><b>239.221</b><span>hospitality businesses in Germany</span><small>Source <a href="https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Unternehmen/Unternehmensdemografie/Tabellen/unternehmen-wirtschaftsabschnitte.html">Destatis, 2024</a></small></div>
+            <div><b>41 %</b><span>of small and medium firms say accounting rules are among the red tape that takes them the most time</span><small>Source <a href="https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-Fokus-Volkswirtschaft/Fokus-2025/Fokus-Nr.-495-April-2025-Buerokratie.pdf">KfW Research, 2025</a></small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="close" id="pilot">
         <div class="wrap">
           <h2>Be one of five pilot businesses in Nuremberg.</h2>
           <p class="pilot">For cafés, restaurants and bakeries. Three months, free. We set it up with you and check your real invoices together.</p>
           <div class="actions">
-            <a class="btn solid on-dark" href="mailto:rohit.pujari@fau.de?subject=Nachgez%C3%A4hlt%20pilot&amp;body=Hello%20Rohit%2C%0D%0A%0D%0Awe%20would%20like%20to%20join%20the%20Nachgez%C3%A4hlt%20pilot%20in%20Nuremberg.%0D%0A%0D%0AOur%20business%20(name%20and%20type)%3A%20%0D%0AAddress%3A%20%0D%0APhone%3A%20%0D%0ASupplier%20invoices%20per%20month%2C%20roughly%3A%20%0D%0A%0D%0ABest%20regards%0D%0A" data-href-de="mailto:rohit.pujari@fau.de?subject=Pilot%20Nachgez%C3%A4hlt&amp;body=Hallo%20Rohit%2C%0D%0A%0D%0Awir%20m%C3%B6chten%20beim%20Pilot%20von%20Nachgez%C3%A4hlt%20in%20N%C3%BCrnberg%20mitmachen.%0D%0A%0D%0AUnser%20Betrieb%20(Name%20und%20Art)%3A%20%0D%0AAdresse%3A%20%0D%0ATelefon%3A%20%0D%0ALieferantenrechnungen%20pro%20Monat%2C%20ungef%C3%A4hr%3A%20%0D%0A%0D%0AViele%20Gr%C3%BC%C3%9Fe%0D%0A">Write to us</a>
-            <a class="btn line on-dark" href="app.html#sample">Try a sample</a>
+            <a class="btn solid on-dark" href="mailto:rohit.pujari@fau.de?subject=Nachgez%C3%A4hlt%20pilot&amp;body=Hello%20Rohit%2C%0D%0A%0D%0Awe%20would%20like%20to%20join%20the%20Nachgez%C3%A4hlt%20pilot%20in%20Nuremberg.%0D%0A%0D%0AOur%20business%20(name%20and%20type)%3A%20%0D%0AAddress%3A%20%0D%0APhone%3A%20%0D%0ASupplier%20invoices%20per%20month%2C%20roughly%3A%20%0D%0A%0D%0ABest%20regards%0D%0A" data-href-de="mailto:rohit.pujari@fau.de?subject=Pilot%20Nachgez%C3%A4hlt&amp;body=Hallo%20Rohit%2C%0D%0A%0D%0Awir%20m%C3%B6chten%20beim%20Pilot%20von%20Nachgez%C3%A4hlt%20in%20N%C3%BCrnberg%20mitmachen.%0D%0A%0D%0AUnser%20Betrieb%20(Name%20und%20Art)%3A%20%0D%0AAdresse%3A%20%0D%0ATelefon%3A%20%0D%0ALieferantenrechnungen%20pro%20Monat%2C%20ungef%C3%A4hr%3A%20%0D%0A%0D%0AViele%20Gr%C3%BC%C3%9Fe%0D%0A">Ask about the pilot</a>
+            <a class="btn line on-dark" href="#try">Try the demo</a>
           </div>
         </div>
       </section>
@@ -287,10 +288,10 @@
     <footer class="foot">
       <div class="wrap">
         <a class="brand small" href="./"><span class="mark" aria-hidden="true"></span>Nachgezählt</a>
-        <nav aria-label="Footer"><a href="app.html">Check an invoice</a> <a href="#faq">FAQ</a> <a href="impressum.html">Impressum and privacy</a></nav>
+        <nav aria-label="Footer"><a href="#try">Try the demo</a> <a href="#faq">FAQ</a> <a href="impressum.html">Impressum and privacy</a></nav>
       </div>
     </footer>
 
-    <script type="module">const v = "?v=" + Date.now(); import("./i18n.js" + v); import("./menu.js" + v); import("./landing.js" + v); import("./try.js" + v);</script>
+    <script type="module">const v = "?v=2.0-demo.1"; import("./i18n.js" + v); import("./menu.js" + v); import("./landing.js" + v); import("./try.js" + v);</script>
   </body>
 </html>

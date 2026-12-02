@@ -1,11 +1,29 @@
 // Language switch: EN | DE in the header of every page. English is what the pages are written in and the
-// default. German comes from the table below, so the HTML and the other scripts stay as they are.
+// fallback. A page may opt into a different default with data-default-lang. German comes from this table.
 // The choice lives in the address (?lang=de), so it carries over to the other pages through the links and
 // nothing is stored in the browser. Text the scripts add later (results, findings, notes) is translated as it
 // appears. A finding carries its German text from the rules (match.js textDe) in data-de.
 // Parts marked lang="de" are German documents and letters: they stay as they are in both languages.
 
 const DE = {
+  "Nachgezählt: check before you pay": "Nachgezählt: Prüfen, bevor Sie zahlen",
+  "Invoice checking for hospitality": "Rechnungsprüfung für die Gastronomie",
+  "Don’t pay more than agreed.": "Zahlen Sie nicht mehr als vereinbart.",
+  "Nachgezählt compares the order, delivery note and invoice to spot price and quantity discrepancies before you pay.":
+    "Nachgezählt vergleicht Bestellung, Lieferschein und Rechnung und zeigt Preis- und Mengenabweichungen vor der Zahlung.",
+  "Try the demo": "Beispiel live prüfen",
+  "Ask about the pilot": "Pilot anfragen",
+  "No sign-up. No documents of your own needed.": "Keine Anmeldung. Keine eigenen Belege nötig.",
+  "Sample invoice · RE-2026-1187": "Beispielrechnung · RE-2026-1187",
+  "Live example · Dairy delivery": "Live-Beispiel · Molkereilieferung",
+  "Find the overcharge.": "Wo wurde zu viel berechnet?",
+  "Change what the dairy billed for butter. Then open a finding to see how we got the amount.":
+    "Ändern Sie Menge oder Preis auf der Rechnung. Öffnen Sie dann eine Abweichung, um den Rechenweg zu sehen.",
+  "Open the original sample": "Ursprüngliches Beispiel öffnen",
+  "Online demo with sample data": "Online-Demo mit Beispieldaten",
+  "This demo does not read uploads. Try a sample or enter lines by hand. For your own documents, ask about the Nuremberg pilot.":
+    "Diese Demo liest keine hochgeladenen Belege. Wählen Sie ein Beispiel oder erfassen Sie Positionen von Hand. Für eigene Belege können Sie den Pilot in Nürnberg anfragen.",
+
   // Product page (index.html)
   "Nachgezählt: pay suppliers only for what arrived": "Nachgezählt: Zahlen Sie Lieferanten nur, was angekommen ist",
   "Skip to the content": "Zum Inhalt springen",
@@ -374,7 +392,8 @@ const PATTERNS = [
 const ATTRS = ["aria-label", "title", "alt", "placeholder"];
 const LANGS = ["en", "de"];
 const html = document.documentElement;
-let lang = LANGS.includes(new URL(location.href).searchParams.get("lang")) ? new URL(location.href).searchParams.get("lang") : "en";
+const selected = new URL(location.href).searchParams.get("lang");
+let lang = LANGS.includes(selected) ? selected : html.dataset.defaultLang || "en";
 
 // What each text and attribute said in English, so switching back restores it exactly.
 const originalText = new WeakMap();
@@ -414,7 +433,7 @@ function setText(node) {
 }
 
 function setAttrs(el) {
-  if (skipped(el)) return;
+  if (skipped(el) && !el?.matches("textarea")) return;
   for (const name of ATTRS) {
     if (!el.hasAttribute(name)) continue;
     const saved = originalAttrs.get(el) || {};
@@ -434,10 +453,8 @@ function setLink(a) {
     return;
   }
   if (!raw || raw.startsWith("#") || /^[a-z]+:/i.test(raw) && !raw.startsWith(location.origin)) return;
-  if (lang === "en" && !raw.includes("lang=")) return;
   const url = new URL(raw, location.href);
-  if (lang === "de") url.searchParams.set("lang", "de");
-  else url.searchParams.delete("lang");
+  url.searchParams.set("lang", lang);
   a.setAttribute("href", url.href);
 }
 
@@ -481,8 +498,7 @@ function choose(next) {
   lang = next;
   // Keep the choice in the address, so a reload or a shared link opens in the same language.
   const url = new URL(location.href);
-  if (lang === "de") url.searchParams.set("lang", "de");
-  else url.searchParams.delete("lang");
+  url.searchParams.set("lang", lang);
   history.replaceState(history.state, "", url);
   apply();
 }

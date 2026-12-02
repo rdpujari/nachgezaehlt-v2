@@ -327,10 +327,16 @@ async function writeWithClaude() {
   }
 }
 
+const onlineDemo = location.hostname.endsWith(".github.io") || new URLSearchParams(location.search).get("demo") === "1";
+if (onlineDemo) {
+  byId("demoNotice").hidden = false;
+  byId("documentsStep").hidden = true;
+}
+
 async function detectAi() {
   try {
-    // The online demo (GitHub Pages) has no server: do not ask, so the console stays clean.
-    if (location.hostname.endsWith("github.io")) throw new Error("online demo");
+    // The public demo deliberately does not use document processing.
+    if (onlineDemo) throw new Error("online demo");
     const res = await fetch("/api/status");
     const status = res.ok ? await res.json() : {};
     aiOnline = status.ai === true;

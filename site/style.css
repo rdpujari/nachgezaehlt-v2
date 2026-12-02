@@ -286,3 +286,9 @@ html[lang="de"] .lang-current::after { content: "DE"; }
   .rules td + td { margin-top: 4px; }
   .rules td:last-child { margin-top: 8px; }
 }
+
+/* Explicit separation between the public sample and local document intake. */
+.demo-notice { background: #fff7da; border: 1px solid #d8c469; border-radius: 12px; padding: 18px 22px; }
+.demo-notice h2 { font-size: 1.15rem; }
+.demo-notice p { margin: 6px 0; }
+.demo-notice a { color: #263fb0; font-weight: 650; }

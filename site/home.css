@@ -413,3 +413,53 @@ html[lang="de"] .lang-current::after { content: "DE"; }
   .top .lang-toggle { padding: 8px; }
   .top .lang-toggle .lang-current, .top .lang-toggle .chev { display: none; }
 }
+
+/* V2: a quick proof at the top, then the evidence behind every amount. */
+#try, #pilot { scroll-margin-top: 85px; }
+.hero-copy .eyebrow, .try-copy .eyebrow {
+  margin: 0 0 14px; color: var(--pen); font-size: .75rem; font-weight: 750;
+  letter-spacing: .11em; text-transform: uppercase;
+}
+.hero { padding-bottom: 62px; }
+.hero h1 { max-width: 13ch; }
+.hero .verdict span:first-child { font-size: .68rem; letter-spacing: .04em; color: #d3d9ee; }
+.hero .verdict b { margin-block: 4px; }
+.try { padding-block: 72px; background: #edf0f9; border-block: 1px solid var(--line); }
+.try-result { position: relative; border-radius: 12px; }
+.try-receipt {
+  display: flex; justify-content: space-between; gap: 12px; margin-bottom: 24px; padding-bottom: 12px;
+  border-bottom: 1px dashed #737f9d; color: #bec7df; font: .75rem ui-monospace, monospace;
+}
+.try-legend li.q, .try-legend li.p { display: block; }
+.try-legend details { border-top: 1px solid #525d7d; }
+.try-legend summary {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline;
+  gap: 4px 12px; padding-block: 12px; cursor: pointer; list-style: none;
+}
+.try-legend summary::-webkit-details-marker { display: none; }
+.try-legend summary::after { content: "+"; color: var(--carbon); font-weight: 750; }
+.try-legend details[open] summary::after { content: "−"; }
+.try-legend summary:focus-visible { outline-color: var(--carbon); }
+.try-legend details p {
+  margin: 0 0 12px; padding: 8px 10px; background: #263051; border-radius: 6px;
+  font: .81rem/1.5 ui-monospace, monospace; overflow-wrap: anywhere;
+}
+html.motion .scene-track { height: 245vh; }
+.facts { padding: 0 0 72px; }
+@media (max-width: 640px) {
+  .hero { padding-bottom: 40px; }
+  .try { padding-block: 54px; }
+  .try-presets button { min-height: 44px; }
+  .try-result { padding: 22px; }
+  .try-amount { white-space: normal; font-size: clamp(2rem, 11vw, 3.5rem); }
+}
+@media (max-width: 370px) {
+  .try-table { table-layout: fixed; }
+  .try-table th, .try-table td { padding-right: 4px; }
+  .try-table thead th { font-size: .68rem; }
+  .try-table tbody th { white-space: normal; font-size: .74rem; }
+  .try-table tbody td { font-size: .8rem; }
+  .try-table td:last-child { width: 43%; }
+  .stepper button { width: 36px; }
+  .stepper input { font-size: .9rem; }
+}

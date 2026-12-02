@@ -63,10 +63,14 @@ function run() {
     const lower = billedPrice < butter.agreedPrice ? [", less the lower price", ", abzüglich des niedrigeren Preises"] : ["", ""];
     const extraKg = billedQty - butter.deliveredQty;
     const perKg = euro((Math.round(billedPrice * 100) - Math.round(butter.agreedPrice * 100)) / 100);
+    const qFormula = lower[0]
+      ? `${billedQty} kg × ${euro(billedPrice)}/kg − ${butter.deliveredQty} kg × ${euro(butter.agreedPrice)}/kg`
+      : `(${billedQty} kg − ${butter.deliveredQty} kg) × ${euro(billedPrice)}/kg`;
+    const pFormula = `${Math.min(billedQty, butter.deliveredQty)} kg × (${euro(billedPrice)} − ${euro(butter.agreedPrice)})/kg`;
     if (result.quantityOvercharge > 0) parts.push(["q", result.quantityOvercharge,
-      `${extraKg} kg billed but not delivered${lower[0]}`, `${extraKg} kg berechnet, aber nicht geliefert${lower[1]}`]);
+      `${extraKg} kg billed but not delivered${lower[0]}`, `${extraKg} kg berechnet, aber nicht geliefert${lower[1]}`, qFormula]);
     if (result.priceOvercharge > 0) parts.push(["p", result.priceOvercharge,
-      `${perKg} per kg above the agreed price`, `${perKg} pro kg über dem vereinbarten Preis`]);
+      `${perKg} per kg above the agreed price`, `${perKg} pro kg über dem vereinbarten Preis`, pFormula]);
   }
   byId("tryBar").replaceChildren(...parts.map(([kind, amount]) => {
     const seg = Object.assign(document.createElement("span"), { className: kind });
@@ -78,14 +82,24 @@ function run() {
   const rows = parts.length ? parts
     : result.status === "ok" ? [["", null, "Nothing on this invoice is billed too much."]]
     : findings(input).map((f) => ["", null, bare(f, f.text), bare(f, f.textDe)]);
-  byId("tryFindings").replaceChildren(...rows.map(([kind, amount, text, de]) => {
+  const findingsList = byId("tryFindings");
+  const open = new Set([...findingsList.querySelectorAll("details[open]")].map((el) => el.parentElement.className));
+  findingsList.replaceChildren(...rows.map(([kind, amount, text, de, formula]) => {
     const li = document.createElement("li");
     if (kind) li.className = kind;
-    if (amount !== null) li.append(Object.assign(document.createElement("b"), { textContent: euro(amount) }));
     const label = document.createElement("span");
     if (de) label.dataset.de = de;
     label.textContent = text;
-    li.append(label);
+    if (amount === null) {
+      li.append(label);
+      return li;
+    }
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.append(Object.assign(document.createElement("b"), { textContent: euro(amount) }), label);
+    details.open = open.has(kind);
+    details.append(summary, Object.assign(document.createElement("p"), { textContent: `${formula} = ${euro(amount)}` }));
+    li.append(details);
     return li;
   }));
 }
