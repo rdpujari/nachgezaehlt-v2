@@ -1,297 +1,105 @@
 <!doctype html>
-<html lang="en" data-default-lang="de">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nachgezählt: check before you pay</title>
-    <meta name="description" content="Nachgezählt vergleicht Bestellung, Lieferschein und Rechnung für Cafés, Restaurants und Bäckereien." />
-    <meta property="og:title" content="Nachgezählt: check before you pay" />
-    <meta property="og:description" content="Preis- und Mengenabweichungen vor der Zahlung erkennen. Die Demo funktioniert ohne eigene Belege." />
-    <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#f6f7fa" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121a3a'/%3E%3Cpath d='M9 9v14M14 9v14M19 9v14M24 9v14M6.5 21.5L26.5 10.5' fill='none' stroke='%23f2df7a' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <link rel="stylesheet" href="home.css?v=2.0-demo.1" />
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to the content</a>
-    <header class="top">
-      <div class="wrap">
-        <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Nachgezählt</a>
-        <nav class="nav" aria-label="Page">
-          <a href="#check">How it works</a>
-          <a href="#try">Try it</a>
-          <a href="#catches">What it catches</a>
-          <a href="#faq">FAQ</a>
-          <div class="lang-switch" hidden>
-            <button type="button" class="lang-toggle" aria-expanded="false" aria-label="Language"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-current" aria-hidden="true"></span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
-            <div class="lang-list" role="group" aria-label="Language" hidden>
-              <button type="button" data-lang="en" aria-pressed="true"><span class="flags"><svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><svg viewBox="0 0 19 10" preserveAspectRatio="none" aria-hidden="true"><rect width="19" height="10" fill="#fff"/><path d="M0 .385h19M0 1.923h19M0 3.462h19M0 5h19M0 6.538h19M0 8.077h19M0 9.615h19" stroke="#B22234" stroke-width=".769"/><rect width="7.6" height="5.385" fill="#3C3B6E"/></svg></span><span lang="en">English</span></button>
-              <button type="button" data-lang="de" aria-pressed="false"><span class="flags"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></svg></span><span lang="de">Deutsch</span></button>
-            </div>
-          </div>
-          <a class="btn solid small" href="#try">Try the demo</a>
-          <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu" hidden><span></span></button>
-        </nav>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191e19">
+  <meta name="description" content="Rechnungsprüfung für die Gastronomie. Erkunden Sie eine fiktive Arbeitswoche und prüfen Sie die Belege hinter einer Abweichung.">
+  <title>Nachgezählt · Stimmt die Lieferantenrechnung?</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='6' fill='%23191e19'/%3E%3Cpath d='M8 9v18m6-18v18m6-18v18m6-18v18M5 25l24-14' fill='none' stroke='%23e2f38d' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="desk.css">
+  <script type="module" src="desk.js"></script>
+</head>
+<body>
+  <a class="skip" href="#desk" data-en="Skip to the demo">Zur Demo springen</a>
+  <header class="mast wrap">
+    <a class="brand" href="#" aria-label="Nachgezählt"><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M8 9v18m6-18v18m6-18v18m6-18v18M5 25l24-14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Nachgezählt</a>
+    <div class="top-actions">
+      <button id="language" type="button" aria-label="Switch to English">EN</button>
+      <a href="#pilot" data-en="Nuremberg pilot">Pilot in Nürnberg <span aria-hidden="true">↗︎</span></a>
+    </div>
+  </header>
+  <main>
+    <section class="intro wrap" aria-labelledby="headline">
+      <div>
+        <p class="label kicker" data-en="Invoice checks for hospitality">Rechnungsprüfung für die Gastronomie</p>
+        <h1 id="headline" data-en="Is the invoice right?">Stimmt die<br>Lieferanten&shy;rechnung?</h1>
       </div>
-      <!-- Phone and tablet menu: the same links and language switch as the bar above (menu.js opens it). -->
-      <div class="menu" id="menu" hidden>
-        <nav class="wrap" aria-label="Menu">
-          <a href="#check">How it works</a>
-          <a href="#try">Try it</a>
-          <a href="#catches">What it catches</a>
-          <a href="#faq">FAQ</a>
-          <div class="lang-switch" hidden>
-            <button type="button" class="lang-toggle" aria-expanded="false" aria-label="Language"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-current" aria-hidden="true"></span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
-            <div class="lang-list" role="group" aria-label="Language" hidden>
-              <button type="button" data-lang="en" aria-pressed="true"><span class="flags"><svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><svg viewBox="0 0 19 10" preserveAspectRatio="none" aria-hidden="true"><rect width="19" height="10" fill="#fff"/><path d="M0 .385h19M0 1.923h19M0 3.462h19M0 5h19M0 6.538h19M0 8.077h19M0 9.615h19" stroke="#B22234" stroke-width=".769"/><rect width="7.6" height="5.385" fill="#3C3B6E"/></svg></span><span lang="en">English</span></button>
-              <button type="button" data-lang="de" aria-pressed="false"><span class="flags"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></svg></span><span lang="de">Deutsch</span></button>
-            </div>
-          </div>
-        </nav>
+      <div class="lede">
+        <p data-en="Compare the order, delivery slips and invoice side by side. See whether the quantities and prices match before you pay.">Nachgezählt legt Bestellung, Lieferschein und Rechnung nebeneinander. So sehen Sie vor dem Bezahlen, ob Menge und Preis stimmen.</p>
+        <a class="demo-link" href="#desk" data-en="Check a sample invoice ↓">Beispielrechnung prüfen <span aria-hidden="true">↓</span></a>
       </div>
-    </header>
-
-    <main id="main">
-      <section class="hero">
-        <div class="wrap">
-          <div class="hero-copy">
-            <p class="eyebrow">Invoice checking for hospitality</p>
-            <h1>Don’t pay more than agreed.</h1>
-            <p class="lead">Nachgezählt compares the order, delivery note and invoice to spot price and quantity discrepancies before you pay.</p>
-            <div class="actions">
-              <a class="btn solid" href="#try">Try the demo</a>
-              <a class="btn line" href="#pilot">Ask about the pilot</a>
-            </div>
-            <p class="fine">No sign-up. No documents of your own needed.</p>
-          </div>
-
-          <div class="pile" role="group" aria-label="An order, a delivery note and an invoice for the same dairy delivery">
-            <figure class="doc chat" lang="de">
-              <figcaption>Nachricht, Mo 23.11., 18:42</figcaption>
-              <p>Hallo, bitte für Donnerstag: <b>20 kg Butter zu 6,10 €/kg</b> wie besprochen, 30 l Vollmilch zu 1,15 €/l und 10 kg Quark zu 2,40 €/kg. Danke, Anna</p>
-            </figure>
-            <figure class="doc slip" lang="de">
-              <figcaption>Lieferschein LS-5521, Do 26.11.</figcaption>
-              <ul><li><b>Butter 20 kg</b></li><li>Vollmilch 30 l</li><li>Speisequark 10 kg</li></ul>
-              <span class="signed">Empfang quittiert: <span class="sign">A.</span></span>
-            </figure>
-            <figure class="doc bill" lang="de">
-              <figcaption>Rechnung RE-2026-1187</figcaption>
-              <ul>
-                <li><span>Butter <i class="ring">25 kg</i> × <i class="ring">6,40</i></span><span>160,00</span></li>
-                <li><span>Vollmilch 30 l × 1,15</span><span>34,50</span></li>
-                <li><span>Speisequark 10 kg × 2,40</span><span>24,00</span></li>
-                <li class="sub"><span>Netto</span><span>218,50</span></li>
-                <li class="sub"><span>USt 7 %</span><span>15,30</span></li>
-                <li class="sum"><span>Brutto</span><span>233,80 €</span></li>
-              </ul>
-            </figure>
-            <p class="verdict"><span>Sample invoice · RE-2026-1187</span><b data-result="total">38,00 €</b><span>Billed too much, before VAT</span></p>
-          </div>
+    </section>
+    <section class="workbench wrap" id="desk" aria-labelledby="workbench-title">
+      <div class="bench">
+        <div class="bench-top">
+          <h2 id="workbench-title" data-en="The invoice desk">Der Rechnungstisch</h2>
+          <p data-en="Fictional documents · No uploads">Fiktive Belege · Kein Upload</p>
         </div>
-      </section>
-
-      <section class="sec try" id="try" aria-labelledby="try-title">
-        <div class="wrap try-grid">
-          <div class="try-copy">
-            <p class="eyebrow">Live example · Dairy delivery</p>
-            <h2 id="try-title">Find the overcharge.</h2>
-            <p>Change what the dairy billed for butter. Then open a finding to see how we got the amount.</p>
-            <div class="try-presets" role="group" aria-label="Examples">
-              <button type="button" data-qty="25" data-price="6,40" aria-pressed="true" disabled>This invoice</button>
-              <button type="button" data-qty="20" data-price="6,10" aria-pressed="false" disabled>Correct bill</button>
-              <button type="button" data-qty="25" data-price="6,10" aria-pressed="false" disabled>Too many kilos</button>
-              <button type="button" data-qty="20" data-price="6,40" aria-pressed="false" disabled>Higher price</button>
+        <div class="bench-body">
+          <aside class="queue" aria-labelledby="queue-title">
+            <h3 id="queue-title" class="label" data-en="Inbox · Sample week">Eingang · Beispielwoche</h3>
+            <div class="queue-list" id="queue" role="group" aria-labelledby="queue-title">
+              <button type="button" data-case="dairy" aria-pressed="true"><span><small>01 / RE-1187</small><strong data-en="Dairy supplier">Molkerei</strong></span><i class="dot issue" aria-hidden="true"></i><small data-en="Difference">Abweichung</small></button>
+              <button type="button" data-case="produce" aria-pressed="false"><span><small>02 / RE-2412</small><strong data-en="Produce supplier">Gemüsehändler</strong></span><i class="dot clear" aria-hidden="true"></i><small data-en="Matched">Geprüft</small></button>
+              <button type="button" data-case="drinks" aria-pressed="false"><span><small>03 / RE-0872</small><strong data-en="Drinks supplier">Getränkehändler</strong></span><i class="dot missing" aria-hidden="true"></i><small data-en="Slip missing">Lieferschein fehlt</small></button>
             </div>
-            <table class="try-table">
-              <thead><tr><td></td><th scope="col">Ordered</th><th scope="col">Delivered</th><th scope="col">Billed</th></tr></thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Kilos</th><td>20</td><td>20</td>
-                  <td><div class="stepper"><button type="button" data-for="tryQty" data-step="-1" aria-label="1 kg less" disabled>−</button><input id="tryQty" inputmode="numeric" value="25" autocomplete="off" aria-label="Billed kg" disabled /><button type="button" data-for="tryQty" data-step="1" aria-label="1 kg more" disabled>+</button></div></td>
-                </tr>
-                <tr>
-                  <th scope="row">Price per kg</th><td>6,10 €</td><td class="none">–</td>
-                  <td><div class="stepper"><button type="button" data-for="tryPrice" data-step="-0.1" aria-label="10 cents less" disabled>−</button><input id="tryPrice" inputmode="decimal" value="6,40" autocomplete="off" aria-label="Billed price per kg (€)" disabled /><button type="button" data-for="tryPrice" data-step="0.1" aria-label="10 cents more" disabled>+</button></div></td>
-                </tr>
-              </tbody>
-            </table>
-            <a class="more" href="app.html?demo=1#sample">Open the original sample</a>
-          </div>
-          <div class="try-result" id="tryResult">
-            <div class="try-receipt" aria-hidden="true"><span>RE-2026-1187</span><span>01 / 03</span></div>
-            <div class="try-live" role="status" aria-atomic="true">
-            <p class="try-kicker" id="tryKicker">Billed too much, before VAT</p>
-            <p class="try-amount" id="tryAmount">38,00 €</p>
+            <p class="queue-note" data-en="Three situations from a fictional purchasing week.">Drei Fälle aus einer fiktiven Einkaufswoche.</p>
+          </aside>
+          <div class="case" id="case-panel" data-trace="qty">
+            <div class="case-title">
+              <div><p class="label" id="case-ref">RE-1187 / MOLKEREI</p><h3 id="item-title">Butter</h3></div>
+              <div class="verdict" id="verdict" data-tone="issue" role="status" aria-atomic="true"><small id="verdict-label">Netto zu viel berechnet</small><strong id="verdict-value">38,00 €</strong></div>
             </div>
-            <div class="try-bar" id="tryBar" aria-hidden="true"><span class="q" style="flex-grow: 3200"></span><span class="p" style="flex-grow: 600"></span></div>
-            <ul class="try-legend" id="tryFindings">
-              <li class="q"><details><summary><b>32,00 €</b><span>5 kg billed but not delivered</span></summary><p>(25 kg − 20 kg) × 6,40 €/kg = 32,00 €</p></details></li>
-              <li class="p"><details><summary><b>6,00 €</b><span>0,30 € per kg above the agreed price</span></summary><p>20 kg × (6,40 − 6,10) €/kg = 6,00 €</p></details></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="scene" id="check" aria-labelledby="check-title">
-        <div class="scene-track">
-          <div class="scene-stage">
-            <div class="wrap scene-grid">
-              <div class="captions">
-                <h2 id="check-title">How a check works</h2>
-                <ol class="steps">
-                  <li data-step="0"><b>Add your papers.</b> Paste the order, snap the delivery note, add the invoice.</li>
-                  <li data-step="1"><b>Every line is checked.</b> Ordered, delivered and billed, to the cent.</li>
-                  <li data-step="2"><b>See the overcharge.</b> 5 kg of butter never arrived, and each kilo cost 30 cents too much.</li>
-                  <li data-step="3"><b>Send the complaint.</b> A ready German letter with every amount. You send it.</li>
-                </ol>
+            <div class="proof" id="documents" aria-label="Belege">
+              <article class="document order">
+                <div class="doc-label"><span>01</span><h4 data-en="Order">Bestellung</h4></div>
+                <p class="doc-meta" id="order-ref">BE-5521</p>
+                <dl><div><dt data-en="Quantity">Menge</dt><dd id="order-qty">20 kg</dd></div><div data-proof="price"><dt data-en="Agreed price">Vereinbart</dt><dd id="order-price">6,10 €/kg</dd></div></dl>
+              </article>
+              <article class="document delivery">
+                <div class="doc-label"><span>02</span><h4 data-en="Delivery slips">Lieferschein</h4></div>
+                <p class="doc-meta" id="delivery-ref">LS-5521</p>
+                <dl id="delivery-rows"><div data-proof="qty"><dt data-en="Received">Erhalten</dt><dd>20 kg</dd></div></dl>
+              </article>
+              <article class="document invoice">
+                <div class="doc-label"><span>03</span><h4 data-en="Invoice">Rechnung</h4></div>
+                <p class="doc-meta" id="invoice-ref">RE-1187</p>
+                <dl><div data-proof="qty"><dt data-en="Billed quantity">Berechnet</dt><dd id="billed-qty">25 kg</dd></div><div data-proof="price"><dt data-en="Unit price">Einzelpreis</dt><dd id="billed-price">6,40 €/kg</dd></div></dl>
+              </article>
+            </div>
+            <div class="trace">
+              <div id="trace-actions" role="group" aria-label="Abweichung auswählen">
+                <button type="button" data-finding="qty" aria-pressed="true"><span data-en="Quantity">Menge</span><strong id="qty-amount">32,00 €</strong></button>
+                <button type="button" data-finding="price" aria-pressed="false"><span data-en="Price">Preis</span><strong id="price-amount">6,00 €</strong></button>
               </div>
-
-              <div class="board" id="board">
-                <div class="cols">
-                  <div class="col-head">Ordered</div>
-                  <div class="col-head">Delivered</div>
-                  <div class="col-head">Billed</div>
-                </div>
-                <div class="rows" id="rows"></div>
-                <svg class="wires" id="wires" aria-hidden="true"></svg>
-                <div class="result" id="result">
-                  <div class="calc" id="calc"></div>
-                  <div class="letter" id="letter" lang="de"></div>
-                </div>
+              <div class="trace-copy" aria-live="polite" aria-atomic="true">
+                <p id="trace-why">5 kg berechnet, aber nicht geliefert.</p>
+                <p id="trace-math">(25 kg − 20 kg) × 6,40 €/kg = 32,00 €</p>
               </div>
             </div>
           </div>
         </div>
-      </section>
-
-      <section class="band" aria-label="Documents it reads">
-        <div class="wrap">
-          <p>Works with</p>
-          <ul>
-            <li>Chat and email orders</li>
-            <li>Photos of delivery notes</li>
-            <li>Invoice text from PDFs</li>
-            <li>E-invoices: XRechnung, UBL, ZUGFeRD (XML)</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="sec" id="catches">
-        <div class="wrap">
-          <div class="head">
-            <h2>The mistakes that cost a kitchen money.</h2>
-            <p>Every check ends in one of four results.</p>
-          </div>
-          <div class="outcomes">
-            <section class="outcome bad">
-              <h3>Billed too much</h3>
-              <p>More than arrived, a higher price than agreed, or goods that never came.</p>
-            </section>
-            <section class="outcome maths">
-              <h3>Totals that do not add up</h3>
-              <p>Every line, the VAT and the total are added up again.</p>
-            </section>
-            <section class="outcome ok">
-              <h3>Taken as billed</h3>
-              <p>Lines that match, Pfand returns and credit lines.</p>
-            </section>
-            <section class="outcome hand">
-              <h3>Yours to check</h3>
-              <p>Kilos against crates, a missing number, no delivery note. Never guessed.</p>
-            </section>
-          </div>
-        </div>
-      </section>
-
-      <section class="sec" id="now">
-        <div class="wrap">
-          <div class="head">
-            <h2>E-invoices are becoming the rule in Germany.</h2>
-            <p>From 2027, more and more suppliers must send e-invoices. Nachgezählt already reads their XML.</p>
-          </div>
-          <ol class="timeline">
-            <li class="past"><b>January 2025</b><p>Every business in Germany must be able to receive e-invoices.</p></li>
-            <li><b>January 2027</b><p>Suppliers with more than 800.000 € turnover in the year before must send them.</p></li>
-            <li><b>January 2028</b><p>All suppliers must send e-invoices to other businesses in Germany.</p></li>
-          </ol>
-          <p class="source">Source: Wachstumschancengesetz, § 14 and § 27 (38) UStG. Invoices up to 250 € and small businesses under § 19 UStG are exempt.</p>
-        </div>
-      </section>
-
-      <section class="sec dark" id="trust">
-        <div class="wrap">
-          <div class="head">
-            <h2>Every euro comes from a rule you can check.</h2>
-            <p>Nachgezählt never guesses an amount. The same lines always give the same result.</p>
-          </div>
-          <dl class="proof">
-            <div><dt>Tested</dt><dd>Every rule has test cases with answers the team confirmed. The site goes live only when all of them pass.</dd></div>
-            <div><dt>To the cent</dt><dd>Prices like 0,285 € a napkin stay exact. Each amount is rounded once, to the cent.</dd></div>
-            <div><dt>Unclear lines</dt><dd>When two papers cannot be compared, the line is marked for you to check.</dd></div>
-            <div><dt>Your call</dt><dd>You check every line and send the letter yourself. Nothing is paid or sent for you.</dd></div>
-          </dl>
-          <a class="more" href="app.html#rules">See every rule the check uses</a>
-        </div>
-      </section>
-
-      <section class="sec" id="faq">
-        <div class="wrap faq-wrap">
-          <h2>Before you try it.</h2>
-          <div class="faq">
-            <details>
-              <summary>Does it pay or send anything?</summary>
-              <p>No. It shows what was billed too much and drafts the letter. You decide what to pay and send the letter yourself.</p>
-            </details>
-            <details>
-              <summary>What if a paper is read wrong?</summary>
-              <p>You see every line before the check runs, and you can correct any number. The check uses only the lines you confirmed.</p>
-            </details>
-            <details>
-              <summary>Which documents work?</summary>
-              <p>Text from a chat, an email or a copied PDF, a photo of the delivery note, and e-invoice XML files (XRechnung, UBL, ZUGFeRD). A ZUGFeRD PDF is not read yet. Upload its XML or paste the invoice text instead.</p>
-            </details>
-            <details>
-              <summary>Where do my documents go?</summary>
-              <p>To read your papers, Nachgezählt on your own computer sends everything you paste or upload to an AI reading service (Claude, by Anthropic). It turns them into lines. If you click "Rewrite with AI", the findings, the supplier and the invoice number are sent too. The check itself runs on your computer. In this online demo nothing is read or sent. Try a sample or type the lines yourself.</p>
-            </details>
-            <details>
-              <summary>Does it check the VAT rate?</summary>
-              <p>It checks that the VAT on the invoice adds up. It does not decide which rate applies to an item.</p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section class="facts" aria-label="Who this is for">
-        <div class="wrap">
-          <h2>Every delivery ends in an invoice. Few kitchens have time to check it.</h2>
-          <div class="figures">
-            <div><b>239.221</b><span>hospitality businesses in Germany</span><small>Source <a href="https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Unternehmen/Unternehmensdemografie/Tabellen/unternehmen-wirtschaftsabschnitte.html">Destatis, 2024</a></small></div>
-            <div><b>41 %</b><span>of small and medium firms say accounting rules are among the red tape that takes them the most time</span><small>Source <a href="https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-Fokus-Volkswirtschaft/Fokus-2025/Fokus-Nr.-495-April-2025-Buerokratie.pdf">KfW Research, 2025</a></small></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="close" id="pilot">
-        <div class="wrap">
-          <h2>Be one of five pilot businesses in Nuremberg.</h2>
-          <p class="pilot">For cafés, restaurants and bakeries. Three months, free. We set it up with you and check your real invoices together.</p>
-          <div class="actions">
-            <a class="btn solid on-dark" href="mailto:rohit.pujari@fau.de?subject=Nachgez%C3%A4hlt%20pilot&amp;body=Hello%20Rohit%2C%0D%0A%0D%0Awe%20would%20like%20to%20join%20the%20Nachgez%C3%A4hlt%20pilot%20in%20Nuremberg.%0D%0A%0D%0AOur%20business%20(name%20and%20type)%3A%20%0D%0AAddress%3A%20%0D%0APhone%3A%20%0D%0ASupplier%20invoices%20per%20month%2C%20roughly%3A%20%0D%0A%0D%0ABest%20regards%0D%0A" data-href-de="mailto:rohit.pujari@fau.de?subject=Pilot%20Nachgez%C3%A4hlt&amp;body=Hallo%20Rohit%2C%0D%0A%0D%0Awir%20m%C3%B6chten%20beim%20Pilot%20von%20Nachgez%C3%A4hlt%20in%20N%C3%BCrnberg%20mitmachen.%0D%0A%0D%0AUnser%20Betrieb%20(Name%20und%20Art)%3A%20%0D%0AAdresse%3A%20%0D%0ATelefon%3A%20%0D%0ALieferantenrechnungen%20pro%20Monat%2C%20ungef%C3%A4hr%3A%20%0D%0A%0D%0AViele%20Gr%C3%BC%C3%9Fe%0D%0A">Ask about the pilot</a>
-            <a class="btn line on-dark" href="#try">Try the demo</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="foot">
-      <div class="wrap">
-        <a class="brand small" href="./"><span class="mark" aria-hidden="true"></span>Nachgezählt</a>
-        <nav aria-label="Footer"><a href="#try">Try the demo</a> <a href="#faq">FAQ</a> <a href="impressum.html">Impressum and privacy</a></nav>
       </div>
-    </footer>
-
-    <script type="module">const v = "?v=2.0-demo.1"; import("./i18n.js" + v); import("./menu.js" + v); import("./landing.js" + v); import("./try.js" + v);</script>
-  </body>
+      <noscript><p class="noscript">Ohne JavaScript sehen Sie den ersten Beispielfall. Mit JavaScript können Sie die Belege wechseln.</p></noscript>
+    </section>
+    <section class="workflow wrap" aria-labelledby="workflow-title">
+      <p class="label kicker" data-en="From goods received to invoice review">Vom Wareneingang zur Rechnungsprüfung</p>
+      <h2 id="workflow-title" data-en="What still needs a decision?">Was müssen Sie noch prüfen?</h2>
+      <div class="workflow-grid">
+        <article><span aria-hidden="true">01</span><h3 data-en="Connect the documents">Belege zuordnen</h3><p data-en="An invoice can cover several deliveries. Keep the delivery slips together so the quantities can be checked.">Eine Rechnung kann mehrere Lieferungen enthalten. Legen Sie die zugehörigen Lieferscheine daneben, um die Mengen zu prüfen.</p></article>
+        <article><span aria-hidden="true">02</span><h3 data-en="Keep uncertainty visible">Fehlende Belege erkennen</h3><p data-en="A missing slip does not mean the goods never arrived. It means the delivery is not yet verified.">Ein fehlender Lieferschein heißt nicht, dass die Ware nicht angekommen ist. Die Lieferung ist noch nicht geprüft.</p></article>
+        <article><span aria-hidden="true">03</span><h3 data-en="Decide with the evidence in view">Mit Beleg entscheiden</h3><p data-en="Show the line, the arithmetic and the reason. You decide whether to contact the supplier. Nothing is sent automatically.">Sehen Sie die Position und den Rechenweg. Ob Sie den Lieferanten anschreiben, entscheiden Sie. Nichts wird automatisch versendet.</p></article>
+      </div>
+    </section>
+    <section class="pilot wrap" id="pilot" aria-labelledby="pilot-title">
+      <div class="pilot-inner">
+        <div><p class="label" data-en="Pilot · Nuremberg region">Pilot · Raum Nürnberg</p><h2 id="pilot-title" data-en="Let’s look at one invoice together.">Wir schauen uns eine Rechnung gemeinsam an.</h2></div>
+        <div><p data-en="For cafés, restaurants and bakeries. Tell us how your supplier documents arrive and which check takes you the most time. No documents needed for the initial inquiry.">Für Cafés, Restaurants und Bäckereien. Erzählen Sie uns, wie Ihre Lieferantenbelege ankommen und welche Prüfung am meisten Zeit kostet. Für die Anfrage brauchen Sie keine Belege.</p>
+        <a class="pilot-link" href="mailto:rohit.pujari@fau.de?subject=Nachgez%C3%A4hlt%20Pilot" data-en="Ask about the pilot ↗︎">Pilot anfragen <span aria-hidden="true">↗︎</span></a></div>
+      </div>
+    </section>
+    <footer class="wrap foot"><span>Nachgezählt / 02</span><a id="legal" href="impressum.html?lang=de" data-en="Legal notice and privacy">Impressum &amp; Datenschutz</a></footer>
+  </main>
+</body>
 </html>

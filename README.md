@@ -1,5 +1,7 @@
 <div align="center">
 
+> **Invoice desk concept:** this branch opens on a fictional week of invoices. Select a case or tap **Menge / Preis** to trace the evidence. See [the preview and test instructions](docs/INVOICE-DESK.md). No real document intake is enabled in the concept.
+
 <img src="docs/logo.svg" width="72" height="72" alt="">
 
 # Nachgezählt
